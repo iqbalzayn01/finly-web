@@ -81,7 +81,7 @@ export function FloatingDock({
 			className={cn(
 				isTop
 					? "no-print pointer-events-none sticky top-3 z-40 hidden w-full justify-center px-4 md:flex"
-					: "no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] md:hidden",
+					: "no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]",
 				className,
 			)}
 		>
