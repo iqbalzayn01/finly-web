@@ -35,7 +35,6 @@ import {
 } from '#/components/ui/dropdown-menu';
 import {
   FloatingDock,
-  type FloatingDockEntry,
   type FloatingDockItem,
 } from '#/components/ui/floating-dock';
 import {
@@ -151,7 +150,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     },
   ];
 
-  const mobileDockItems: FloatingDockItem[] = [
+  const dockItems: FloatingDockItem[] = [
     navRouteItems[0],
     navRouteItems[1],
     {
@@ -270,56 +269,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     </DropdownMenu>
   );
 
-  const desktopDockItems: FloatingDockEntry[] = [
-    {
-      id: 'brand',
-      title: 'Finly',
-      to: '/',
-      variant: 'brand',
-      icon: <BrandLogo size={20} className="fill-black" />,
-    },
-    { type: 'divider', id: 'divider-nav' },
-    ...navRouteItems,
-    { type: 'divider', id: 'divider-actions' },
-    {
-      id: 'search',
-      title: 'Search (⌘K)',
-      onClick: () => setSearchOpen(true),
-      icon: <Search />,
-    },
-    {
-      id: 'theme',
-      title: 'Switch between light and dark mode',
-      onClick: handleToggleTheme,
-      icon: (
-        <>
-          <Sun className="dark:hidden" />
-          <Moon className="hidden dark:block" />
-        </>
-      ),
-    },
-    {
-      id: 'notifications',
-      title: 'Alerts',
-      badge: alertDotBadge,
-      icon: <Bell />,
-      renderTrigger: (button) => renderAlertsMenu(button, 'center'),
-    },
-    {
-      id: 'account',
-      title: profile.displayName || 'Account',
-      variant: 'avatar',
-      icon: (
-        <Avatar className="size-full rounded-full">
-          <AvatarFallback className="rounded-full bg-primary font-mono text-[11px] font-extrabold text-primary-foreground">
-            {initials || 'AZ'}
-          </AvatarFallback>
-        </Avatar>
-      ),
-      renderTrigger: (button) => renderAccountMenu(button),
-    },
-  ];
-
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       {/* Background Gradient Blur (Primary #C9F31D + Tertiary #6366F1) */}
@@ -338,16 +287,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Desktop Top Floating Dock (>= 768px) */}
-      <FloatingDock
-        items={desktopDockItems}
-        placement="top"
-        ariaLabel="Main navigation"
-      />
-
-      {/* Mobile Top Header (< 768px) */}
-      <header className="glass-header no-print sticky top-0 z-40 w-full md:hidden">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      {/* Top Header */}
+      <header className="glass-header no-print sticky top-0 z-40 w-full">
+        <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -361,7 +303,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          {/* Mobile Header Action Controls */}
+          {/* Header Action Controls */}
           <div className="flex items-center justify-end gap-2">
             <Button
               type="button"
@@ -420,12 +362,16 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       {/* Main Content Container */}
-      <main className="relative z-10 mx-auto w-full max-w-[1920px] flex-1 p-4 pb-24 sm:p-6 sm:pb-24 md:pt-6 md:pb-8 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1920px] flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:px-8">
         {children}
       </main>
 
-      {/* Mobile Floating Dock Navigation (< 768px) */}
-      <FloatingDock items={mobileDockItems} placement="bottom" />
+      {/* Bottom Floating Dock Navigation */}
+      <FloatingDock
+        items={dockItems}
+        placement="bottom"
+        ariaLabel="Main navigation"
+      />
 
       {/* Global Dialogs */}
       <CommandSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
